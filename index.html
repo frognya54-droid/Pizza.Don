@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pizza.Don — Perfect Pizza Delivered</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#af101a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "on-background": "#1b1b1b",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#11651d",
+                    "surface-container-low": "#f6f3f2",
+                    "primary-fixed": "#ffdad6",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#713700",
+                    "inverse-surface": "#313030",
+                    "surface-bright": "#fcf9f8",
+                    "on-secondary-fixed": "#301400",
+                    "inverse-on-surface": "#f3f0ef",
+                    "background": "#fcf9f8",
+                    "primary-container": "#d32f2f",
+                    "tertiary-fixed": "#a3f69c",
+                    "secondary": "#944a00",
+                    "on-secondary-container": "#663100",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#ffb3ac",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#fff2f0",
+                    "surface-container": "#f0eded",
+                    "on-primary-fixed-variant": "#930010",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-container": "#d8ffd0",
+                    "outline": "#8f6f6c",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-surface-variant": "#5b403d",
+                    "surface-container-high": "#eae7e7",
+                    "surface-dim": "#dcd9d9",
+                    "tertiary-container": "#307f34",
+                    "secondary-fixed-dim": "#ffb783",
+                    "secondary-container": "#fc8f34",
+                    "surface-tint": "#ba1a20",
+                    "on-primary-fixed": "#410003",
+                    "outline-variant": "#e4beba",
+                    "on-surface": "#1b1b1b",
+                    "secondary-fixed": "#ffdcc5",
+                    "surface-variant": "#e5e2e1",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "sm": "12px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Be Vietnam Pro", "sans-serif"],
+                    "display-lg": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+                    "body-md": ["Be Vietnam Pro", "sans-serif"],
+                    "label-sm": ["Be Vietnam Pro", "sans-serif"],
+                    "body-lg": ["Be Vietnam Pro", "sans-serif"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pizza-card-shadow {
+            box-shadow: 0 20px 40px -15px rgba(175, 16, 26, 0.08);
+        }
+        .pizza-card-shadow:hover {
+            box-shadow: 0 30px 60px -20px rgba(175, 16, 26, 0.15);
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-surface/95 backdrop-blur-md shadow-sm">
+<nav class="flex justify-between items-center px-md py-sm max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary tracking-tighter cursor-pointer">Pizza.Don</span>
+<div class="hidden md:flex items-center gap-md ml-lg">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-200" href="#menu">Menu</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Contacts</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<a class="hidden lg:block text-on-surface-variant font-medium text-label-lg" href="tel:+1555PIZZADON">+1 (555) PIZZA-DON</a>
+<button class="relative p-2 rounded-full hover:bg-surface-container transition-colors scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-0 right-0 w-4 h-4 bg-primary text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+</button>
+<button class="bg-primary text-on-primary px-md py-2 rounded-full font-label-lg hover:bg-primary-container transition-all scale-95 active:scale-90">
+                Order Now
+            </button>
+</div>
+</nav>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center overflow-hidden bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-md grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+<div class="z-10 order-2 lg:order-1 text-center lg:text-left">
+<span class="inline-block bg-primary/10 text-primary px-4 py-1.5 rounded-full font-label-lg mb-md">
+                    🍕 Authentic Neapolitan Classic
+                </span>
+<h1 class="font-display-lg text-headline-lg lg:text-[56px] text-on-surface leading-[1.1] mb-md max-w-xl">
+                    Pizza that makes your heart <span class="text-primary">skip a beat</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant mb-lg max-w-lg mx-auto lg:mx-0">
+                    We use only farm-fresh ingredients, signature sauces, and dough that matures for 72 hours for the perfect crispy crust.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-md justify-center lg:justify-start">
+<button class="bg-primary text-on-primary h-14 px-xl rounded-xl font-headline-md hover:shadow-xl hover:-translate-y-1 transition-all active:scale-95 w-full sm:w-auto">
+                        Order Now
+                    </button>
+<button class="flex items-center gap-sm font-label-lg text-on-surface hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="play_circle">play_circle</span>
+                        View Menu
+                    </button>
+</div>
+</div>
+<div class="relative order-1 lg:order-2 flex justify-center items-center">
+<div class="absolute inset-0 bg-secondary/5 blur-[120px] rounded-full scale-125"></div>
+<div class="relative w-full max-w-lg aspect-square">
+<img class="w-full h-full object-contain drop-shadow-2xl animate-[spin_60s_linear_infinite]" data-alt="A macro shot of a delicious Neapolitan pizza with blistered charred crust, fresh molten mozzarella, vibrant red tomato sauce, and green basil leaves. The pizza is placed on a rustic wooden board, illuminated by warm, golden restaurant lighting that highlights the textures and steam rising from the hot cheese. The style is professional food photography, appetizing and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDorWEzJXuJvaKjrNDhVaOl5CXbg0TWtzqHdgSRuD1ANLaNvEBbwq6fekXWyKBdzd8cwKh04SgeLE09jd2WKqABlHc3eQHNQFjULDJtnqdPhgDCk6_uh2b-PtC1B9t52ptv44Ooptft2IAiJcjjFfDtKWkv34vWL_API9J39KNloxBHpxhO-NKHuGl1U64MTslnkyk6MqpfLU-FMs-aqNgEGLstIlDRi3vMCewx-UJpqEK8MPBlILjMfZeVhewsMOOYp2m4Hyz7pUO2"/>
+<!-- Badges -->
+<div class="absolute -top-4 -right-4 bg-white p-4 rounded-2xl shadow-xl animate-bounce">
+<span class="text-headline-md block leading-none">🔥</span>
+<span class="text-label-sm font-bold text-on-surface-variant">HOT</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-xl max-w-container-max mx-auto px-md" id="menu">
+<div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-md">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-on-surface mb-2">Our Menu</h2>
+<p class="font-body-md text-on-surface-variant">From classic Margherita to exotic signature blends — find your perfect pizza today.</p>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-2 w-full md:w-auto no-scrollbar">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-lg whitespace-nowrap">All</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2.5 rounded-full font-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap">Meat</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2.5 rounded-full font-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap">Vegetarian</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2.5 rounded-full font-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap">Spicy</button>
+</div>
+</div>
+<!-- Grid of Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Margherita -->
+<div class="bg-surface border border-outline-variant/30 rounded-[2rem] overflow-hidden group pizza-card-shadow transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A top-down professional photo of a Margherita pizza with perfect leopard-spotting on the crust. Fresh rounds of buffalo mozzarella are melting over a rich, smooth San Marzano tomato sauce, topped with vibrant green whole basil leaves and a drizzle of extra virgin olive oil. Soft, warm kitchen lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoQWclC3dLIPVZp74qoRRMui_f3oZf99wwLQ3-7EOMFAuSaBAJcNPgxekMdIeRxYCLu8-UnOQI2LudYEC_qqKz0H1pRXilhqfWK2uz5E75VVysa7iIDvbbx4OHxFfj06d79ZMeQQ9lJDmfI4blOJTZy-NO1RxZOHSXXQK4u79tOpMgKPRBOdvpj-sIL5zDPp_MKaJ5IfupjlHyw_klmKwVgTFs4QGKia79yJu2dsb6MgPBYn_7ogoCfjK4CpVIzyt974l6wO8flgFV"/>
+<div class="absolute top-4 left-4 bg-tertiary-container/90 text-on-tertiary-container px-3 py-1 rounded-full text-label-sm backdrop-blur-md">Vegetarian</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Margherita</h3>
+<span class="font-bold text-primary">$12.99</span>
+</div>
+<p class="text-on-surface-variant text-label-sm line-clamp-2 mb-lg">San Marzano tomatoes, buffalo mozzarella, fresh basil, extra virgin olive oil.</p>
+<button class="w-full bg-surface-container-low text-on-surface font-label-lg py-3 rounded-xl border border-outline-variant/30 flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+                        Add to Cart
+                    </button>
+</div>
+</div>
+<!-- Pepperoni -->
+<div class="bg-surface border border-outline-variant/30 rounded-[2rem] overflow-hidden group pizza-card-shadow transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of a classic Pepperoni pizza with crispy, curled pepperoni slices that are glistening with natural oils. The cheese is bubbly and golden-brown in spots. The background is a clean, modern white kitchen counter. High-key lighting, professional food styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXw2xG7g0Ga4-i_iq6MsLMBFbHqBxCBxOCi2JhoG6iokpnE3wfPfDiQ4lxBtPeHP-mFvRlxkKgQTv2ITG7CmzgnSJTdWe7w_fSpUMIiSYGjUvhoXgrW21Bt4gD3GaccL28hlfr29CL2SqxWuKhtKY6bFwhqDfB0_Gw2zFK_I0V-nkuake9utNNZEmVQHGh-kgqY77AWH9HgNTmIoDr1IooHKxhR7tKr3skWKjaNehCy7YTWjSELOptiTQhVDiB9qetr20a6gkOyj2K"/>
+<div class="absolute top-4 left-4 bg-secondary-container/90 text-on-secondary-container px-3 py-1 rounded-full text-label-sm backdrop-blur-md">Popular</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Pepperoni</h3>
+<span class="font-bold text-primary">$14.99</span>
+</div>
+<p class="text-on-surface-variant text-label-sm line-clamp-2 mb-lg">Spicy pepperoni, plenty of mozzarella, signature tomato sauce, Italian herbs.</p>
+<button class="w-full bg-surface-container-low text-on-surface font-label-lg py-3 rounded-xl border border-outline-variant/30 flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+                        Add to Cart
+                    </button>
+</div>
+</div>
+<!-- BBQ Chicken -->
+<div class="bg-surface border border-outline-variant/30 rounded-[2rem] overflow-hidden group pizza-card-shadow transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A BBQ Chicken pizza with chunks of grilled chicken, thin slices of red onion, and fresh cilantro. Tangy BBQ sauce is drizzled in a spiral pattern over melted gouda and mozzarella. Warm, inviting atmosphere with rustic textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB96eSfNqabcaV9s7kawpjULiD6QgnNeTPfS9WPDuJa1ieE1IwlkRMGdq4emTehGSMfU9ZFJdEn81tDJCeAffDekmJMhH2yhOyGKgo8B7aaAyVWUrKzqiV5zmdtby0vPG_-82Vne1wAAE-XC_xWZOEzF1N4GKKiuxj-d_5oXPWe65dFeCEB8rthM0eA_n4fbluROuRMAsuZS1jhmJwcTiCTL9KIPE3MNBCGL7hQOqsYAa54hWf0g7mS5WeL-EAl5DDaBA5HpLoHp3Sf"/>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">BBQ Chicken</h3>
+<span class="font-bold text-primary">$15.99</span>
+</div>
+<p class="text-on-surface-variant text-label-sm line-clamp-2 mb-lg">Grilled chicken, red onion, BBQ sauce, bacon, cilantro, mozzarella.</p>
+<button class="w-full bg-surface-container-low text-on-surface font-label-lg py-3 rounded-xl border border-outline-variant/30 flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+                        Add to Cart
+                    </button>
+</div>
+</div>
+<!-- Four Cheese -->
+<div class="bg-surface border border-outline-variant/30 rounded-[2rem] overflow-hidden group pizza-card-shadow transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A luscious Four Cheese pizza (Quattro Formaggi) with a creamy base of mozzarella, gorgonzola, parmesan, and ricotta. The cheese is melted into a beautiful textured landscape with golden peaks. Soft focus background, premium artisanal look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgIORCQ4P32NsFLEbhtQnTH_bnbLiv7AfiLLNsNEUPak4CnH8-cu-Z5jfKOm1vwbSd74K05HGcc-b5ZfPNtLuUzz2topeHYRnXjwb87pH_-z56p348wZWU46w2u69So_VwwejhDxnaJaz2lbpeMlcqvPu3arrBPwC0-G0cFD8w6iuS2DN1fKZMdODzNx9MPZnk3uBlHZRTn8iDnDg9T_vCwT-0TLauQxu_31UOZAcaCNgvyTHskG7Jr6d-OKJM7fofbOlPlZeKeIYX"/>
+<div class="absolute top-4 left-4 bg-primary-container/90 text-on-primary-container px-3 py-1 rounded-full text-label-sm backdrop-blur-md">Chef's Choice</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">4 Cheese</h3>
+<span class="font-bold text-primary">$16.99</span>
+</div>
+<p class="text-on-surface-variant text-label-sm line-clamp-2 mb-lg">Mozzarella, gorgonzola, parmesan, ricotta, walnuts, honey.</p>
+<button class="w-full bg-surface-container-low text-on-surface font-label-lg py-3 rounded-xl border border-outline-variant/30 flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+                        Add to Cart
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-xl bg-surface-container-highest/20 overflow-hidden relative">
+<div class="absolute -right-20 top-20 opacity-10">
+<span class="material-symbols-outlined text-[300px]" data-icon="local_pizza">local_pizza</span>
+</div>
+<div class="max-w-container-max mx-auto px-md relative z-10">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-on-surface mb-2">Why Choose Us?</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">We don't just cook pizza, we create a gastronomic experience accessible to everyone at any time.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-surface p-lg rounded-[2.5rem] shadow-sm border border-outline-variant/20 hover:-translate-y-2 transition-transform">
+<div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="bolt">bolt</span>
+</div>
+<h4 class="font-headline-md mb-2">Lightning Delivery</h4>
+<p class="font-body-md text-on-surface-variant">We'll deliver your order hot in 30-45 minutes. If we're late, the pizza is on us!</p>
+</div>
+<div class="bg-surface p-lg rounded-[2.5rem] shadow-sm border border-outline-variant/20 hover:-translate-y-2 transition-transform">
+<div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center text-tertiary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="eco">eco</span>
+</div>
+<h4 class="font-headline-md mb-2">Farm Products</h4>
+<p class="font-body-md text-on-surface-variant">We work with local suppliers. Only fresh vegetables and meat, never frozen.</p>
+</div>
+<div class="bg-surface p-lg rounded-[2.5rem] shadow-sm border border-outline-variant/20 hover:-translate-y-2 transition-transform">
+<div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="restaurant">restaurant</span>
+</div>
+<h4 class="font-headline-md mb-2">Signature Recipes</h4>
+<p class="font-body-md text-on-surface-variant">Our chef interned in Naples to bring back the best secrets of dough making.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section with animated background -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-md">
+<div class="bg-inverse-surface rounded-[3rem] p-lg md:p-xl flex flex-col md:flex-row items-center justify-between gap-lg relative overflow-hidden">
+<div class="relative z-10 text-center md:text-left max-w-xl">
+<h2 class="font-display-lg text-white mb-md">Ready to try the best pizza in town?</h2>
+<p class="text-surface-variant mb-lg font-body-lg">With your first order through the app, we gift you a signature dessert and free delivery!</p>
+<div class="flex flex-wrap gap-md justify-center md:justify-start">
+<button class="bg-primary text-white h-14 px-xl rounded-xl font-headline-md hover:scale-105 active:scale-95 transition-all">Order Now</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 h-14 px-xl rounded-xl font-headline-md hover:bg-white/20 transition-all">Become a Partner</button>
+</div>
+</div>
+<div class="relative z-10 w-full max-w-sm">
+<img class="w-full h-auto drop-shadow-2xl" data-alt="A smartphone displaying a vibrant pizza delivery app with high-quality photos of pizzas and easy-to-use interface. The phone is held by a hand over a table with pizza ingredients like flour, tomatoes, and herbs. Clean, professional lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs1cTVnHirK44gno5ZWqZFGL3tmpAeJuLGeaXB8s8A-csykcCiGzU56gGEGJijCWlnfo7xzfsKFIbxcH-IZ9OhPsMqlVbQta2zfVvbPkNTHNNEALzmCARH6uQpdLXCjbywmm9GvCOeFwb7Y5_cdvmhwY9ED6xifj1kKkvk4C7EltL87MQwLKy5z7nYjVG6LzeLnTeCizKrwNuA9FnKgOY0yOx09-HgzVxEuR2GqL5pTz-B34SGFcpFN2sR4WMVkdPjZjODeNDaBoYg"/>
+</div>
+<!-- Subtle pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-lg bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-md py-xl max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-display-lg text-headline-md text-on-surface dark:text-inverse-on-surface mb-md block">Pizza.Don</span>
+<p class="text-on-surface-variant dark:text-surface-variant text-label-lg mb-md">© 2024 Pizza.Don. Crafting perfect slices since 1998.</p>
+<div class="flex gap-md">
+<a class="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="public">public</span></a>
+<a class="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span></a>
+<a class="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="video_library">video_library</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-on-surface dark:text-inverse-on-surface mb-4">Menu</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">All Pizzas</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Combo Packs</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Sides &amp; Sauces</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Desserts</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-surface dark:text-inverse-on-surface mb-4">Company</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Our Story</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Delivery &amp; Payment</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Franchise</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Contacts</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-surface dark:text-inverse-on-surface mb-4">Support</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Terms of Use</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary underline-offset-4 transition-all" href="#">Refund Policy</a></li>
+<li><span class="text-primary font-bold text-headline-md block mt-4">+1 (555) PIZZA-DON</span></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- FAB for quick action -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-[32px] group-hover:rotate-12 transition-transform" data-icon="local_mall">local_mall</span>
+<span class="absolute -top-1 -right-1 bg-tertiary text-[10px] w-6 h-6 rounded-full flex items-center justify-center font-bold border-2 border-surface">3</span>
+</button>
+<script>
+    // Micro-interactions and simple effects
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('mousedown', () => {
+            button.style.transform = 'scale(0.95)';
+        });
+        button.addEventListener('mouseup', () => {
+            button.style.transform = '';
+        });
+    });
+
+    // Add to cart animation feedback
+    const cartButtons = document.querySelectorAll('.group-hover\\:bg-primary');
+    cartButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const originalContent = this.innerHTML;
+            this.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> Added!';
+            this.classList.remove('bg-surface-container-low');
+            this.classList.add('bg-tertiary', 'text-white');
+            
+            setTimeout(() => {
+                this.innerHTML = originalContent;
+                this.classList.add('bg-surface-container-low');
+                this.classList.remove('bg-tertiary', 'text-white');
+            }, 2000);
+        });
+    });
+
+    // Smooth header shadow on scroll
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 20) {
+            header.classList.add('shadow-md');
+        } else {
+            header.classList.remove('shadow-md');
+        }
+    });
+</script>
+</body></html>
